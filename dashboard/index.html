@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — comps-calibrated pre-token board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p>Pre-token protocols priced from the snapshot's own token comps</p>
+    </div>
+  </div>
+  <div class="snapshot" id="snapshotMeta"></div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Board summary"></section>
+
+<section class="method" aria-label="How the model works">
+  <div class="method-step"><b>1 · Universe</b><span id="methodUniverse"></span></div>
+  <div class="method-arrow">→</div>
+  <div class="method-step"><b>2 · Calibration</b><span id="methodCalibration"></span></div>
+  <div class="method-arrow">→</div>
+  <div class="method-step"><b>3 · Valuation</b><span>TVL<sup>0.94</sup> × category multiple × momentum × maturity × breadth, with a comp-spread range</span></div>
+  <div class="method-arrow">→</div>
+  <div class="method-step"><b>4 · Farm plan</b><span>Category playbook with test size, core size, cadence, cost and exit rule</span></div>
+</section>
+
+<main class="layout">
+  <section class="panel board-panel">
+    <div class="panel-head">
+      <div>
+        <h2>Launch board</h2>
+        <p id="boardSubtitle"></p>
+      </div>
+      <div class="legend">
+        <span class="dot prime"></span>Prime
+        <span class="dot strong"></span>Strong
+        <span class="dot watch"></span>Watch
+        <span class="dot early"></span>Early
+      </div>
+    </div>
+
+    <form class="filters" id="filters">
+      <label class="search">Search
+        <input id="fSearch" type="search" placeholder="Protocol or slug…" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="fCategory"><option value="">All categories</option></select>
+      </label>
+      <label>Tier
+        <select id="fTier">
+          <option value="">All tiers</option><option>Prime</option><option>Strong</option>
+          <option>Watch</option><option>Early</option>
+        </select>
+      </label>
+      <label>Min TVL
+        <select id="fTvl">
+          <option value="0">Any</option><option value="10000000">$10M+</option>
+          <option value="50000000">$50M+</option><option value="100000000">$100M+</option>
+          <option value="500000000">$500M+</option>
+        </select>
+      </label>
+      <label class="check"><input id="fWatch" type="checkbox"> Watchlist only</label>
+      <button type="button" id="fReset">Reset</button>
+    </form>
+
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr>
+          <th data-sort="rank" class="num sortable">#</th>
+          <th data-sort="name" class="sortable">Protocol</th>
+          <th data-sort="tvl" class="num sortable">TVL</th>
+          <th data-sort="change" class="num sortable">7d</th>
+          <th data-sort="implied" class="num sortable sorted-desc">Implied value</th>
+          <th data-sort="score" class="num sortable">Score</th>
+          <th>Tier</th>
+        </tr></thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+      <p class="empty" id="boardEmpty" hidden>No protocols match these filters. Reset to see the full board.</p>
+    </div>
+    <p class="footnote">Implied value is a model estimate of what a launch could be worth if the record stayed as it is — not a prediction that a token will launch. “Records no token” is DefiLlama's record, not proof none exists.</p>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <div class="panel-head"><div><h2>Value map</h2><p>TVL vs implied value, log–log. Watchlist in amber.</p></div></div>
+      <svg id="scatter" viewBox="0 0 360 240" role="img" aria-label="Scatter plot of TVL against implied value"></svg>
+      <div class="scatter-note" id="scatterNote"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>Category calibration</h2><p>mcap/TVL of token comps, shrunk to the global median.</p></div></div>
+      <div id="calibration"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>Top signals</h2><p>Highest radar scores on the board.</p></div></div>
+      <ol class="signals" id="signals"></ol>
+    </section>
+  </aside>
+</main>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Protocol detail" hidden>
+  <button class="drawer-close" id="drawerClose" aria-label="Close detail">×</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
